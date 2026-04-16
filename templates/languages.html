@@ -1,0 +1,16 @@
+{% extends 'layout.html' %} {% block title %}Languages{% endblock %} {% block
+main %}
+<div class="container">
+  <h1 class="mb-4">Languages</h1>
+  <div class="list-group">
+    {% for language in languages %}
+    <a
+      href="{{ url_for('list_books', language=language) }}"
+      class="list-group-item list-group-item-action"
+    >
+      {{ language }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'layout.html' %} {% block title %}Authors{% endblock %} {% block main
+%}
+<h1 class="mb-4">Authors</h1>
+
+<!-- Alphabet Filter -->
+<div class="mb-3">
+  <div class="btn-group flex-wrap" role="group" aria-label="Alphabet Filter">
+    {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+    <a
+      href="{{ url_for('authors', letter=letter) }}"
+      class="btn btn-outline-primary {% if selected_letter == letter %}active{% endif %}"
+    >
+      {{ letter }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Author List -->
+<div class="list-group">
+  {% for author in authors %} {% if author != 'unknown' %}
+  <a
+    href="{{ url_for('books_by_author', author=author) }}"
+    class="list-group-item list-group-item-action"
+  >
+    {{ author }}
+  </a>
+  {% else %}
+  <span class="list-group-item text-muted">Unknown</span>
+  {% endif %} {% else %}
+  <p class="text-muted">No authors found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

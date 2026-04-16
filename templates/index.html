@@ -1,0 +1,21 @@
+{% extends 'layout.html' %} {% block main %}
+<section
+  class="homepage d-flex flex-column align-items-center justify-content-center text-center"
+>
+  <h1 class="display-4 text-light mb-4">
+    Welcome to the Classic Books Library
+  </h1>
+
+  <img
+    src="{{ url_for('static', filename='images/homepage.jpg') }}"
+    alt="Classic Books"
+    class="img-fluid mb-4 rounded"
+  />
+
+  <a href="{{ url_for('list_books') }}" class="btn btn-outline-primary btn-lg">
+    Browse All Books
+  </a>
+
+  {% block homepage_content %}{% endblock %}
+</section>
+{% endblock %}

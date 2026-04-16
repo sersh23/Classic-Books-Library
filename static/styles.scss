@@ -1,0 +1,124 @@
+// _variables.scss
+$primary-color: #4a90e2;   // accent for buttons/links
+$secondary-color: #6c757d; // muted text
+$background-color: #f8f9fa; // light background
+$font-stack: 'Roboto', sans-serif;
+$card-radius: 0.5rem;
+$shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+
+.homepage {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   // vertical centering
+  align-items: center;       // horizontal centering
+  text-align: center;        // ensures inline elements center nicely
+}
+
+.homepage img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.homepage h1,
+.homepage a {
+  position: relative;
+  z-index: 2;                // above overlay and background image
+  color: #fff; // white for contrast
+}
+
+.homepage a {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.3rem;
+  font-size: 1.25rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background-color: $primary-color;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+.homepage::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);  /* dark overlay for readability */
+  z-index: 1;
+}
+
+
+.homepage {
+  font-family: $font-stack;
+}
+
+body {
+  background-color: $background-color;
+  color: $secondary-color;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+
+.card-image-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+// _cards.scss
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: $card-radius;
+  box-shadow: $shadow;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  .card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .title {
+    padding: 0.75rem;
+    font-weight: 600;
+    color: $secondary-color;
+    text-align: center;
+    flex-shrink: 0;
+  }
+}
+
+
+// _responsive.scss
+@media (max-width: 768px) {
+  .homepage {
+    padding: 1rem;
+  }
+
+  .book-card .title {
+    font-size: 0.9rem;
+  }
+}
+

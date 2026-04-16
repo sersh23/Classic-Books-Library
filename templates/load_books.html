@@ -1,0 +1,18 @@
+{% extends 'Layout.html' %} {% block title %}Load Books{% endblock %} {% block
+head %} {% endblock %} {% block main %}
+<h1 class="mb-4">Load Books</h1>
+<form action="/load_books" method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label for="file" class="form-label">Select CSV File</label>
+    <input
+      class="form-control"
+      type="file"
+      id="file"
+      name="file"
+      accept=".csv"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+{% endblock %}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Classic Books{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='favicon_io/favicon.ico') }}"
+    />
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top"
+      role="navigation"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+          Classic Books Library
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <!-- Authors -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('authors') }}">Author</a>
+            </li>
+
+            <!-- Languages -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('languages') }}">Language</a>
+            </li>
+
+            <!-- Categories -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('categories') }}"
+                >Categories</a
+              >
+            </li>
+          </ul>
+
+          <!-- Quick Search -->
+          <form class="d-flex" action="{{ url_for('search') }}" method="GET">
+            <input
+              class="form-control me-2"
+              type="search"
+              name="title"
+              placeholder="Search by title..."
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <main
+      {%
+      if
+      request.endpoint
+      and
+      request.endpoint
+      !="index"
+      %}class="container mt-4"
+      {%
+      endif
+      %}
+    >
+      {% block main %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3" role="contentinfo">
+      <p class="mb-0">&copy; 2026 Classic Books Library.</p>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+      crossorigin="anonymous"
+    ></script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

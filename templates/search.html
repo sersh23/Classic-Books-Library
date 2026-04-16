@@ -1,0 +1,92 @@
+{% extends 'layout.html' %} {% block title %}Search{% endblock %} {% block main
+%}
+<div class="container">
+  <h1 class="mb-4">Search the Catalog</h1>
+
+  <!-- Search form -->
+  <form method="GET" action="{{ url_for('search') }}" class="mb-4">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          name="title"
+          value="{{ request.args.get('title','') }}"
+        />
+      </div>
+      <div class="col-md-4">
+        <label for="author" class="form-label">Author</label>
+        <input
+          type="text"
+          class="form-control"
+          id="author"
+          name="author"
+          value="{{ request.args.get('author','') }}"
+        />
+      </div>
+      <div class="col-md-4">
+        <label for="genre" class="form-label">Genre</label>
+        <input
+          type="text"
+          class="form-control"
+          id="genre"
+          name="genre"
+          value="{{ request.args.get('genre','') }}"
+        />
+      </div>
+      <div class="col-md-4">
+        <label for="language" class="form-label">Language</label>
+        <input
+          type="text"
+          class="form-control"
+          id="language"
+          name="language"
+          value="{{ request.args.get('language','') }}"
+        />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Search</button>
+  </form>
+
+  <!-- Results -->
+  {% if results %}
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for book in results %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ book.title }}</h5>
+          <p class="card-text">
+            {% if book.author %}<strong>Author:</strong> {{ book.author }}<br />{%
+            endif %} {% if book.year %}<strong>Year:</strong> {{ book.year }}<br />{%
+            endif %} {% if book.language %}<strong>Language:</strong> {{
+            book.language }}<br />{% endif %}
+          </p>
+          {% if book.genre %}
+          <div class="mb-2">
+            {% for g in book.genre %}
+            <span class="badge bg-secondary me-1">{{ g }}</span>
+            {% endfor %}
+          </div>
+          {% endif %} {% if book.subjects %}
+          <div>
+            <strong>Subjects:</strong>
+            {% for subject in book.subjects %}
+            <span class="badge bg-info text-dark me-1">{{ subject }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-warning mt-4">
+    No results found. Try refining your query.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
